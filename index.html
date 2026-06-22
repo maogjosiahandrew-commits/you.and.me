@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Just You & Me</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-nav">
+      <a class="brand" href="#home">Just You & Me <span>&hearts;</span></a>
+      <nav aria-label="Main navigation">
+        <a class="active" href="#home">Home</a>
+        <a href="#photos">Our Photos</a>
+        <a href="#letters">Letters</a>
+        <a href="#flowers">Flowers</a>
+        <a href="#about">About Us</a>
+      </nav>
+      <button class="heart-button" id="flowerBurstBtn" type="button" aria-label="Send love" title="Send love">&hearts;</button>
+    </header>
+
+    <main class="page" id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="sparkle">+</p>
+          <h1>A love letter,<br />just for you. &hearts;</h1>
+          <p>No matter the distance,<br />my heart is always with you.</p>
+          <span class="outline-heart" aria-hidden="true">&hearts;</span>
+        </div>
+
+        <div class="polaroid-scene" aria-label="Romantic photo collage">
+          <div class="polaroid main-photo">
+            <div class="memory-art sunset"></div>
+          </div>
+          <div class="tape tape-one"></div>
+          <div class="polaroid small-photo">
+            <div class="memory-art heart-hands"></div>
+          </div>
+          <div class="tape tape-two"></div>
+        </div>
+
+        <aside class="photo-card" id="photos" aria-label="Our photos">
+          <div class="card-title">
+            <span class="card-icon">▣</span>
+            <h2>Our Photos</h2>
+            <button class="plain-icon" type="button" aria-label="Close photo panel">x</button>
+          </div>
+          <div class="tabs" aria-label="Photo filters">
+            <button class="active" type="button">All Photos</button>
+            <button type="button">Favorites</button>
+          </div>
+          <div class="photo-grid" id="thumbStrip" aria-label="Photo thumbnails"></div>
+          <p class="hint">Click a photo to add it to your letter &hearts;</p>
+        </aside>
+      </section>
+
+      <section class="content-grid">
+        <section class="letter-card" id="letters" aria-label="Write a letter">
+          <div class="section-heading">
+            <span class="big-icon">✉</span>
+            <h2>Write a Letter</h2>
+          </div>
+
+          <div class="settings-grid">
+            <label>
+              Her email
+              <input id="emailInput" type="email" autocomplete="email" placeholder="her@email.com" />
+            </label>
+            <label>
+              Her name
+              <input id="herNameInput" type="text" autocomplete="off" placeholder="My love" />
+            </label>
+            <label>
+              Your name
+              <input id="yourNameInput" type="text" autocomplete="off" placeholder="Me" />
+            </label>
+          </div>
+
+          <article class="editor">
+            <div class="toolbar" aria-label="Letter tools">
+              <button type="button" aria-label="Bold">B</button>
+              <button type="button" aria-label="Italic"><i>I</i></button>
+              <button type="button" aria-label="Underline"><u>U</u></button>
+              <button type="button" aria-label="List">☷</button>
+              <button type="button" aria-label="Love">&hearts;</button>
+              <button id="newPromptBtn" type="button" aria-label="New prompt">✾</button>
+            </div>
+            <label class="subject-label">
+              Subject
+              <input id="subjectInput" type="text" value="A little letter from me" />
+            </label>
+            <label class="letter-label">
+              Letter
+              <textarea id="letterText" spellcheck="true"></textarea>
+            </label>
+          </article>
+
+          <div class="actions">
+            <button class="primary" id="sendEmailBtn" type="button">Open Mail App</button>
+            <button id="gmailBtn" type="button">Open Gmail</button>
+            <button id="inviteBtn" type="button">Copy Invite Link</button>
+            <button id="copyBtn" type="button">Copy</button>
+            <button id="previewBtn" type="button">Preview</button>
+          </div>
+          <div class="invite-output" id="inviteOutput" hidden>
+            <label>
+              Invite link
+              <textarea id="inviteLinkText" readonly></textarea>
+            </label>
+            <p>Upload the site first, then use this link as the invite.</p>
+          </div>
+        </section>
+
+        <aside class="side-stack">
+          <section class="memory-box" aria-label="Add a memory">
+            <div class="section-heading">
+              <span class="big-icon">☆</span>
+              <h2>Add a Memory</h2>
+            </div>
+            <label class="memory-action">
+              <span class="small-icon">▣</span>
+              <span><strong>Our Photos</strong><small>View our favorite moments</small></span>
+              <input id="photoInput" type="file" accept="image/*" multiple />
+            </label>
+            <button class="memory-action" type="button" id="flowerShortcutBtn">
+              <span class="small-icon">✾</span>
+              <span><strong>Send Flowers</strong><small>Send beautiful flowers</small></span>
+            </button>
+            <button class="memory-action" id="clearPhotosBtn" type="button">
+              <span class="small-icon">×</span>
+              <span><strong>Clear Photos</strong><small>Start the gallery again</small></span>
+            </button>
+          </section>
+
+          <section class="love-card" id="about" aria-label="Our love">
+            <h2>Our Love</h2>
+            <p>Together Since</p>
+            <strong>April 17, 2024</strong>
+            <span>&hearts;</span>
+            <blockquote>Distance means so little when someone means so much.</blockquote>
+          </section>
+
+          <section class="flowers-card" id="flowers" aria-label="Send flowers">
+            <div class="card-title">
+              <span class="card-icon">✾</span>
+              <h2>Send Flowers</h2>
+            </div>
+            <div class="tabs">
+              <button class="active" type="button">Bouquets</button>
+              <button type="button">My Flowers</button>
+            </div>
+            <div class="flower-shop">
+              <button class="flower-choice" data-flower="sunflower" type="button">
+                <span class="flower-emoji">🌻</span>
+                <strong>Sunflower</strong>
+                <small>You are my sunshine</small>
+              </button>
+              <button class="flower-choice" data-flower="hibiscus" type="button">
+                <span class="flower-emoji">🌺</span>
+                <strong>Hibiscus</strong>
+                <small>Beautiful like you</small>
+              </button>
+              <button class="flower-choice" data-flower="tulip" type="button">
+                <span class="flower-emoji">🌷</span>
+                <strong>Tulips</strong>
+                <small>For my lovely one</small>
+              </button>
+            </div>
+            <p class="hint">Click a flower to add it to your letter 🌺</p>
+          </section>
+        </aside>
+      </section>
+
+      <section class="recent-card" aria-label="Recent letters">
+        <div class="section-heading">
+          <span class="big-icon">&hearts;</span>
+          <h2>Recent Letters</h2>
+        </div>
+        <p>No letters yet. Write your first letter above! 💌</p>
+      </section>
+
+      <footer>Made with &hearts; for you, always.</footer>
+    </main>
+
+    <dialog id="letterDialog">
+      <button class="close-dialog" id="closeDialogBtn" type="button" aria-label="Close preview">x</button>
+      <div class="popup-letter">
+        <p id="previewGreeting"></p>
+        <h2 id="previewSubject"></h2>
+        <p id="previewBody"></p>
+        <p id="previewSignoff"></p>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="flower-layer" id="flowerLayer" aria-hidden="true"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
